@@ -1,0 +1,32 @@
+/* game.css */
+body { 
+  margin:0; 
+  background:#000; 
+  overflow:hidden; 
+  font-family: monospace;
+}
+#game { 
+  width:100vw; 
+  height:100vh; 
+  position:relative; 
+}
+.enemy { 
+  position:absolute; 
+  color:red; 
+  font-size:30px; 
+  user-select: none;
+}
+#ship { 
+  position:absolute; 
+  bottom:50px; 
+  left:50%; 
+  transform: translateX(-50%);
+  font-size:40px; 
+}
+#score { 
+  position:absolute; 
+  top:10px; 
+  left:10px; 
+  color:#0f0; 
+  font-size: 1.2em;
+}
