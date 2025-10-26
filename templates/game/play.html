@@ -6,11 +6,47 @@
   <link rel="stylesheet" href="{% static 'css/game.css' %}">
 </head>
 <body>
-  <div id="game">
-    <div id="score">Очки: 0 | Уровень: 1</div>
-    <div id="ship">Spaceship</div>
-  </div>
+    <div id="board">
+        <div id="timer">Время: ∞</div>
+        <div id="score">Очки: 0</div>
+        <div id="jet"></div>
 
+        <!-- Экран конца игры -->
+        <div id="game-over">
+            <h2>Вы проиграли!</h2>
+            <p>Но никогда не поздно повторить</p>
+            <div class="buttons">
+                <button id="restart">Повторить</button>
+                <button id="exit">Выйти</button>
+            </div>
+        </div>
+        <!-- Экран победы -->
+<div id="game-win" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 30; background: rgba(0,0,0,0.8); padding: 30px; border: 2px solid #0f0; border-radius: 15px; box-shadow: 0 0 30px #0f0;">
+    <h2>Поздравляем!</h2>
+    <p>Вы продержались 1 минуту!</p>
+    <div class="buttons">
+        <button id="win-restart">Повторить</button>
+        <button id="win-exit">Выйти</button>
+    </div>
+</div>
+
+
+    </div>
   <script src="{% static 'js/game.js' %}"></script>
+
+<form style="display:none" id="csrf-form">
+    {% csrf_token %}
+</form>
+<!-- ПЕРЕДАЁМ URL В JS -->
+<div id="game-data"
+     data-save-score-url="{% url 'save_score' %}"
+     data-player-name="{{ request.session.player_name|escapejs }}">
+</div>
+
+<script>
+    // Проверка
+    console.log('Игрок:', document.getElementById('game-data').dataset.playerName);
+    console.log('URL сохранения:', document.getElementById('game-data').dataset.saveScoreUrl);
+</script>
 </body>
 </html>

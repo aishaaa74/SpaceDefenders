@@ -6,19 +6,180 @@
   <title>Space Defender</title>
   {% load static %}
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+        body {
+            margin: 0;
+            background-image: url('{% static "images/90423.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Courier New', monospace;
+            color: #0f0;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Полупрозрачный тёмный фон */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        /* НЕОНОВЫЙ КВАДРАТ */
+        .neon-box {
+            position: relative;
+            z-index: 2;
+            width: 380px;
+            padding: 40px 30px;
+            background: rgba(0, 15, 30, 0.7);
+            border: 2px solid #0f0;
+            border-radius: 15px;
+            box-shadow: 
+                0 0 20px #0f0,
+                0 0 40px rgba(0, 255, 0, 0.3),
+                inset 0 0 20px rgba(0, 255, 0, 0.1);
+            backdrop-filter: blur(5px);
+            text-align: center;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 20px #0f0, 0 0 40px rgba(0,255,0,0.3); }
+            to   { box-shadow: 0 0 30px #0f0, 0 0 60px rgba(0,255,0,0.5); }
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin: 0 0 10px;
+            text-shadow: 0 0 15px #0f0;
+            letter-spacing: 3px;
+        }
+
+        p {
+            font-size: 1.1em;
+            margin: 0 0 25px;
+            opacity: 0.9;
+        }
+
+        input[type="text"] {
+            width: 260px;
+            padding: 12px;
+            font-size: 1.1em;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #0f0;
+            border-radius: 8px;
+            color: #0f0;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #0f0;
+            box-shadow: 0 0 20px #0f0;
+            background: rgba(0, 30, 0, 0.6);
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 14px 40px;
+            font-size: 1.3em;
+            font-weight: bold;
+            background: #0f0;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #0f0;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: #0c0;
+            transform: scale(1.00);
+            box-shadow: 0 0 30px #0f0;
+        }
+        
+        .neon-leaderboard-btn {
+        display: inline-block;
+        padding: 16px 40px;
+        font-family: 'Courier New', monospace;
+        font-size: 1.4em;
+        font-weight: bold;
+        color: #0f0;
+        background: rgba(0, 20, 40, 0.6);
+        border: 2px solid #0f0;
+        border-radius: 12px;
+        text-decoration: none;
+        text-shadow: 0 0 10px #0f0;
+        box-shadow: 
+            0 0 15px #0f0,
+            0 0 30px rgba(0, 255, 0, 0.3),
+            inset 0 0 15px rgba(0, 255, 0, 0.1);
+        transition: all 0.3s ease;
+        letter-spacing: 2px;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .neon-leaderboard-btn::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+        transition: 0.7s;
+        z-index: -1;
+    }
+
+    .neon-leaderboard-btn:hover {
+        color: #000;
+        /* background: #0f0; */
+        box-shadow: 
+            0 0 30px rgb(39, 150, 39),
+            0 0 60px rgba(0, 255, 0, 0.5);
+        transform: translateY(-3px);
+        text-shadow: 0 0 15px #000;
+    }
+
+    .neon-leaderboard-btn:hover::before {
+        left: 100%;
+    }
+
+    .neon-leaderboard-btn:active {
+        transform: translateY(1px);
+    }
+        
+    </style>
 </head>
 
 <body>
     
-  <div class="container">
+  <div class="neon-box">
     <h1>SPACE DEFENDER</h1>
     <p>Защити Землю от вторжения!</p>
     <form method="post" action="{% url 'start_game' %}">
       {% csrf_token %}
-      <input type="text" name="player_name" placeholder="Твоё имя пилота" required />
+      <input type="text" name="player_name" placeholder="Твоё имя пилот?" required />
       <br><br>
       <button type="submit">НАЧАТЬ МИССИЮ</button>
     </form>
+    <!-- В index.html, после формы -->
+
+<a class="neon-leaderboard-btn" href="{% url 'leaderboard' %}" style="color: #0f0;">Лидерборд</a>
   </div>
+ 
+
 </body>
 </html>
